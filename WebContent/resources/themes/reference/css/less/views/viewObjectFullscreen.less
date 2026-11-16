@@ -106,6 +106,15 @@
         .ui-resizable-handle {
             border: 1px solid var(--border-subtle);
         }
+
+        .input-group :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+            .mx-theme-focus-ring-inset();
+            .mx-theme-focus-pointer();
+        }
+
+        .input-group-addon button:focus-visible {
+            --outline-focus: currentColor;
+        }
     }
     &__view-sidebar-inner {
         background-color: var(--bg-page);
@@ -186,6 +195,16 @@
             .mx-theme-focus();
         }
 
+        @supports selector(:has(*)) {
+            &:has(> .fullscreen__view-sidebar-accordeon-panel-toggle:focus-visible) {
+                .mx-theme-focus();
+            }
+
+            > .fullscreen__view-sidebar-accordeon-panel-toggle:focus-visible {
+                .mx-theme-focus-ring-none();
+            }
+        }
+
         &.in {
             color: var(--fg-selected);
             background-color: var(--bg-selected);
@@ -232,6 +251,17 @@
             &:focus {
                 .mx-theme-control-disabled();
             }
+        }
+    }
+
+    /* CONTROLS OVER THE IMAGE */
+    &__view-sidebar-open .btn[data-open='fs-sidebar']:focus-visible,
+    &__header-controls .image-controls__action.page-browse a:focus-visible {
+        .mx-theme-focus-pointer();
+
+        &,
+        body.using-keyboard & {
+            .mx-theme-focus-ring-halo();
         }
     }
 

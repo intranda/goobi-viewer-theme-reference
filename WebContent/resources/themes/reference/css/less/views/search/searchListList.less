@@ -15,32 +15,38 @@
             .search-list__hits-list-items {
                 gap: 1.2rem;
             }
-            /* REGISTER: TYPE AND TITLE ON TWO TRACKS, THE TOOLS CLOSE THE ROW */
+
+            /* REGISTER: TYPE ABOVE THE TITLE, THE TOOLS CLOSE THE ROW */
             .search-list__hit-inner-structure {
                 display: flex;
-                flex-direction: column-reverse;
+                flex-direction: column;
                 gap: 0 var(--_list-column-gap);
             }
             .search-list__hit-thumbnail {
                 display: none;
             }
+
+            .search-list__hit-info-wrapper {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                align-items: start;
+                gap: 0 var(--_list-column-gap);
+            }
             .search-list__hit-docstruct {
                 grid-column: 1;
-                grid-row: 1;
                 margin-bottom: 0;
             }
             .search-list__hit-top-wrapper {
-                grid-column: 2;
-                grid-row: 1;
+                grid-column: 1;
                 min-width: 0;
                 margin-bottom: 0;
             }
             .search-list__hit-options-wrapper {
-                grid-column: 3;
-                grid-row: 1;
+                position: static;
+                grid-column: 2;
+                grid-row: 1 / span 3;
                 align-self: center;
                 margin: 0;
-                top: -4px;
             }
             .search-list__hit-options-button.btn {
                 height: 36px;

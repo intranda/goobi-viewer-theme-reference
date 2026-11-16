@@ -83,6 +83,15 @@
         z-index: 2031;
         border-radius: var(--radius-button);
         transition: left 0.3s ease;
+
+        > .btn:focus-visible {
+            .mx-theme-focus-pointer();
+
+            &,
+            body.using-keyboard & {
+                .mx-theme-focus-ring-halo();
+            }
+        }
         &.-opened {
             left: 15px;
             .content__mobile-sidebar-trigger-button {

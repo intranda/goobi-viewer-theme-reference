@@ -355,7 +355,7 @@ html {
                 .form-control:not(:disabled):not([readonly]):not([aria-disabled='true']):not([aria-invalid='true']):not(
                     .ui-state-error
                 ) {
-                border-color: var(--border-default);
+                border-color: var(--border-input);
             }
         }
         .widget-searchfield .form-control {
@@ -365,21 +365,17 @@ html {
             height: var(--_control);
             margin: 0;
             padding: 0 1.6rem;
-            padding-inline-end: 5.6rem;
             font-size: var(--font-size-body);
             .mx-theme-field();
-            border: 1px solid var(--border-default);
             border-radius: var(--_radius);
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
             background: var(--bg-input);
             &:focus-visible {
                 .mx-theme-focus();
             }
         }
         .widget-searchfield .input-group-addon {
-            position: absolute;
-            inset-block-start: 0;
-            inset-inline-end: 0;
-            z-index: 3;
             box-shadow: none;
             flex: 0 0 auto;
             width: auto;
@@ -392,19 +388,20 @@ html {
             }
         }
         .widget-searchfield .widget-searchfield__submit {
+            .mx-theme-control();
             display: flex;
             align-items: center;
             justify-content: center;
-            width: var(--_control);
+            gap: 0.6rem;
+            width: auto;
             height: var(--_control);
-            padding: 0;
+            padding: 0 1.6rem;
             box-sizing: border-box;
-            border: 1px solid transparent;
+            border: 1px solid var(--border-input);
             border-inline-start-width: 0;
             border-radius: 0;
             border-start-end-radius: var(--_radius);
             border-end-end-radius: var(--_radius);
-            .mx-theme-control();
             background: var(--bg-subtle);
             background-clip: padding-box;
             &:hover,

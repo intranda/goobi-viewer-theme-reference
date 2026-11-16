@@ -2,6 +2,24 @@
    View Object
    style declarations for viewObject.xhtml
    ==============================================================*/
+
+/* IMAGE VIEWER FOCUS */
+.openseadragon-container {
+    &:has(.openseadragon-canvas:focus-visible)::after {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        z-index: 2;
+        border: 2px solid var(--bg-page);
+        pointer-events: none;
+    }
+
+    .openseadragon-canvas:focus-visible {
+        .mx-theme-focus-ring-inset(3px);
+        .mx-theme-focus-pointer();
+    }
+}
+
 /* VIEW OBJECT */
 .view-object {
     /* IMAGE */

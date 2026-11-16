@@ -8,6 +8,12 @@
         margin-inline: calc(-1 * var(--_content-inset, 2.4rem));
         padding-inline: var(--_content-inset, 2.4rem);
     }
+
+    /* PREVIEW IMAGE */
+    &__single-image :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+        .mx-theme-focus-ring-inset();
+        .mx-theme-focus-pointer();
+    }
 }
 
 /* BREAKPOINT FOR LARGE DESKTOPS */

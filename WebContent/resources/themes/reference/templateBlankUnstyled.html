@@ -27,6 +27,9 @@
     <!-- HEAD -->
     <h:head profile="http://dublincore.org/documents/dcq-html/">
         <ui:insert name="head" />
+        <ui:fragment rendered="#{not empty pageTitle}">
+            <title>#{pageTitle}</title>
+        </ui:fragment>
 
         <!-- META TAGS -->
         <ui:include src="/resources/includes/templateHeads/metaTags.xhtml" />

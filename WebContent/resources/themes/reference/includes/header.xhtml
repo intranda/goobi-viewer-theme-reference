@@ -16,14 +16,13 @@
             <a
                 class="header__logo"
                 href="#{request.contextPath}/"
-                aria-label="#{msg.home}"
                 aria-current="#{navigationHelper.currentPage eq 'index' ? 'page' : null}">
                 <viewerComponent:themeLogo
                     defaultUrl="/images/template/goobi_logo.svg"
                     darkDefaultUrl="/images/template/goobi_logo_dark.png"
                     width="300"
                     height="150"
-                    alt="#{adminThemesBean.getThemeLabel(configurationBean.name)} Logo" />
+                    alt="#{adminThemesBean.getThemeLabel(configurationBean.name)} - #{msg.home}" />
             </a>
 
             <!-- ENTRY POINTS, FIRST THREE CMS MENU ITEMS -->

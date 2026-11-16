@@ -33,8 +33,19 @@
     &:hover {
         border-color: var(--border-default);
     }
+
     &:focus-visible {
         .mx-theme-focus();
+    }
+
+    @supports selector(:has(*)) {
+        &:has(.widget-copyright__container:focus-visible) {
+            .mx-theme-focus();
+        }
+
+        .widget-copyright__container:focus-visible {
+            .mx-theme-focus-ring-none();
+        }
     }
 
     /* BODY */

@@ -518,7 +518,6 @@
         margin: 0;
         padding: 0 1.6rem;
         padding-inline-end: 5.6rem;
-        border: 1px solid var(--border-default);
         border-radius: var(--radius-container-small);
         font-size: var(--font-size-body);
         line-height: var(--line-height-body);
@@ -528,7 +527,7 @@
         .form-control:not(:disabled):not([readonly]):not([aria-disabled='true']):not([aria-invalid='true']):not(
             .ui-state-error
         ):not(.success):not(.warning):not(.danger) {
-        border-color: var(--border-default);
+        border-color: var(--border-input);
     }
 
     .input-group-addon {
@@ -588,6 +587,23 @@
             }
         }
     }
+}
+
+/* COLLAPSIBLE TOPBAR FOCUS */
+@supports selector(:has(*)) {
+    .widget__topbar.collapsible:has(.widget__title-toggle:focus-visible) {
+        .mx-theme-focus();
+    }
+
+    .widget__topbar .widget__title-toggle:focus-visible {
+        .mx-theme-focus-ring-none();
+    }
+}
+
+/* CLIPPED VALUE FOCUS */
+.widget__body dd :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    .mx-theme-focus-ring-inset();
+    .mx-theme-focus-pointer();
 }
 
 /* TOUCH */

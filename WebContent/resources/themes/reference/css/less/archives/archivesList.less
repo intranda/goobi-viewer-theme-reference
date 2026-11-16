@@ -5,6 +5,11 @@
 .archives-list {
     &__card {
         border-radius: var(--radius-container);
+
+        :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+            .mx-theme-focus-ring-inset();
+            .mx-theme-focus-pointer();
+        }
     }
     &__description {
         border-radius: var(--radius-container);

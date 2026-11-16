@@ -16,7 +16,7 @@
                     <div class="footer__top-section-columns">
                         <!-- COLUMN 1, CONTACT -->
                         <div class="footer__top-section-column">
-                            <h3 class="footer__top-section-heading">#{msg.contact}</h3>
+                            <h2 class="footer__top-section-heading">#{msg.contact}</h2>
                             <div class="footer__top-section-contact-content">
                                 <address class="footer__top-section-address">
                                     <span>intranda GmbH</span>
@@ -44,9 +44,11 @@
                         <!-- COLUMN 2, ABOUT -->
                         <div class="footer__top-section-column">
                             <div class="footer__top-section-about">
-                                <h3 class="footer__top-section-heading">Über uns</h3>
+                                <h2 class="footer__top-section-heading">#{msg.aboutUs}</h2>
                                 <div class="footer__top-section-about-content">
-                                    <p class="footer__top-section-text">
+                                    <p
+                                        class="footer__top-section-text"
+                                        lang="de">
                                         Der Goobi viewer ist ein Open-Source-Präsentationssystem für digitale
                                         Kulturgüter und historische Dokumente.
                                     </p>
@@ -65,7 +67,7 @@
 
                         <!-- COLUMN 3, SOCIAL MEDIA -->
                         <div class="footer__top-section-column footer__top-section-column-social">
-                            <h3 class="footer__top-section-heading">Folgen Sie uns</h3>
+                            <h2 class="footer__top-section-heading">#{msg.socialheadline}</h2>
                             <div class="footer__social">
                                 <c:if test="#{adminThemesBean.hasSocialMediaUrl('facebook')}">
                                     <a

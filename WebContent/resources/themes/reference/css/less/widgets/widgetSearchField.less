@@ -45,6 +45,62 @@
     }
 }
 
+/* VISIBLE SUBMIT LABEL */
+.widget-searchfield .widget-searchfield__submit-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: nowrap;
+}
+
+/* SUBMIT BUTTON NEXT TO THE FIELD IN THE NORMAL SIDEBAR */
+@{sidebar} .widget.widget-searchfield@{notFacetsOrOverlay} {
+    .input-group .form-control {
+        padding-inline-end: 1.6rem;
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    .input-group-addon {
+        position: static;
+    }
+
+    .input-group-addon button {
+        gap: 0.6rem;
+        width: auto;
+        padding-inline: 1.6rem;
+        border-color: var(--border-input);
+    }
+
+    > form {
+        container-type: inline-size;
+    }
+
+    @container (max-width: 26rem) {
+        .input-group {
+            flex-wrap: wrap;
+            row-gap: 0.8rem;
+        }
+
+        .input-group .form-control {
+            border-radius: var(--radius-container-small);
+        }
+
+        .input-group-addon {
+            flex: 1 1 100%;
+        }
+
+        .input-group-addon button {
+            width: 100%;
+            border-inline-start-width: 1px;
+            border-radius: var(--radius-container-small);
+        }
+    }
+}
+
 /* AUTOCOMPLETE IN THE NORMAL SIDEBAR */
 @{sidebar} .widget-searchfield@{notFacetsOrOverlay} {
     .input-group .ui-autocomplete {

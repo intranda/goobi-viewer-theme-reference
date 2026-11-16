@@ -191,6 +191,11 @@
         &::-webkit-scrollbar {
             display: none;
         }
+
+        :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+            .mx-theme-focus-ring-inset();
+            .mx-theme-focus-pointer();
+        }
     }
     &__entity-tab-link-wrapper {
         display: flex;
@@ -230,12 +235,19 @@
             background-color: var(--search-group-bg-pressed);
         }
         &:focus-visible {
-            .mx-theme-focus();
+            .mx-theme-focus-pointer();
             z-index: 1;
+
+            &,
+            body.using-keyboard & {
+                .mx-theme-focus-ring-inset();
+            }
         }
 
         /* ACTIVE TAB */
         &.-active {
+            --outline-focus: currentColor;
+
             /* CORE RAISES THE CHOSEN TAB BY 1PX AGAINST THE OLD PANEL EDGE */
             height: 38px;
             margin-bottom: 0;

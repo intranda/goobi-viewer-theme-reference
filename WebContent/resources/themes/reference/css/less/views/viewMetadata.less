@@ -77,6 +77,29 @@
     &__ungrouped-wrapper {
         border: 1px solid var(--border-subtle);
     }
+
+    /* ELEMENT AND EVENT LABELS */
+    &__element-dl,
+    &__event-dl {
+        dt {
+            overflow: visible;
+            text-overflow: clip;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        dd :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+            .mx-theme-focus-ring-inset();
+            .mx-theme-focus-pointer();
+        }
+    }
+
+    /* ELEMENT VALUES */
+    &__element-value :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+        .mx-theme-focus-ring-inset();
+        .mx-theme-focus-pointer();
+    }
+
     /* HEADING */
     &__heading {
         background-color: var(--bg-surface);

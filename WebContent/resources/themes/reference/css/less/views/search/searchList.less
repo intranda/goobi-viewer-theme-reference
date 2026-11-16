@@ -366,7 +366,6 @@
 
     /* DOCUMENT TYPE AS KICKER ABOVE THE TITLE */
     .search-list__hit-docstruct {
-        order: -1;
         margin-bottom: 0;
 
         a {
@@ -537,6 +536,11 @@ body:has(.header.-adminActive) @{searchSheet} {
         border-radius: var(--search-group-radius);
         background-color: transparent;
         overflow: hidden;
+
+        :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+            .mx-theme-focus-ring-inset();
+            .mx-theme-focus-pointer();
+        }
     }
     .inputfield-paginator .inputfield-paginator__navigate,
     .search-list__views .search-list__option-button.btn {
@@ -625,6 +629,8 @@ body:has(.header.-adminActive) @{searchSheet} {
             &.active,
             &.-active,
             &[aria-pressed='true'] {
+                --outline-focus: currentColor;
+
                 &,
                 &:hover,
                 &:focus {
