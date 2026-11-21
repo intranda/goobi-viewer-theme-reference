@@ -521,6 +521,10 @@
         border-radius: var(--radius-container-small);
         font-size: var(--font-size-body);
         line-height: var(--line-height-body);
+
+        &:focus-visible {
+            z-index: 2 !important;
+        }
     }
 
     .input-group:hover

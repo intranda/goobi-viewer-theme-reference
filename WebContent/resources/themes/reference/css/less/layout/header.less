@@ -365,17 +365,21 @@ html {
             height: var(--_control);
             margin: 0;
             padding: 0 1.6rem;
+            padding-inline-end: 5.6rem;
             font-size: var(--font-size-body);
             .mx-theme-field();
             border-radius: var(--_radius);
-            border-start-end-radius: 0;
-            border-end-end-radius: 0;
             background: var(--bg-input);
             &:focus-visible {
                 .mx-theme-focus();
+                z-index: 2 !important;
             }
         }
         .widget-searchfield .input-group-addon {
+            position: absolute;
+            inset-inline-end: 0;
+            inset-block-start: 0;
+            z-index: 3;
             box-shadow: none;
             flex: 0 0 auto;
             width: auto;
@@ -392,12 +396,11 @@ html {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.6rem;
-            width: auto;
+            width: var(--_control);
             height: var(--_control);
-            padding: 0 1.6rem;
+            padding: 0;
             box-sizing: border-box;
-            border: 1px solid var(--border-input);
+            border: 1px solid transparent;
             border-inline-start-width: 0;
             border-radius: 0;
             border-start-end-radius: var(--_radius);
