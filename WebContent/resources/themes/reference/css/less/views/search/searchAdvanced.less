@@ -328,6 +328,18 @@
     }
 }
 
+/* SELECT FOCUS: THE WRAPPER CARRIES BORDER AND RING LIKE A TEXT FIELD */
+@supports selector(:has(*)) {
+    .search-advanced .custom-control:has(> select:focus) {
+        .mx-theme-focus();
+        border-color: var(--border-brand);
+    }
+
+    .search-advanced .custom-control > select:focus {
+        .mx-theme-focus-ring-none();
+    }
+}
+
 /* BREAKPOINT FOR LARGE DESKTOPS */
 @media screen and (max-width: @largeBreakpoint) {
 }
