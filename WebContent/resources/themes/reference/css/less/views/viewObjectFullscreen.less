@@ -188,12 +188,14 @@
         }
 
         &:focus-visible {
-            .mx-theme-focus();
+            .mx-theme-focus-ring-inset();
+            .mx-theme-focus-pointer();
         }
 
         @supports selector(:has(*)) {
             &:has(> .fullscreen__view-sidebar-accordeon-panel-toggle:focus-visible) {
-                .mx-theme-focus();
+                .mx-theme-focus-ring-inset();
+                .mx-theme-focus-pointer();
             }
 
             > .fullscreen__view-sidebar-accordeon-panel-toggle:focus-visible {
