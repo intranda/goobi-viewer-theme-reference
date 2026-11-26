@@ -5,6 +5,11 @@
 /* PAGE CONTENT AREA */
 .content {
     z-index: 2;
+    overflow-wrap: break-word;
+
+    :is(td, th) {
+        overflow-wrap: anywhere;
+    }
 
     /* WRAPPER */
     &__wrapper {
