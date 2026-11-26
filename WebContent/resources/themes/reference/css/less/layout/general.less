@@ -13,6 +13,11 @@ body {
     &.using-keyboard :focus-visible {
         .mx-theme-focus-ring();
     }
+
+    /* MAP FOCUS RING */
+    &.using-keyboard .leaflet-container :focus-visible {
+        .mx-theme-focus-ring-halo();
+    }
 }
 
 /* KEYBOARD FOCUS RING */
