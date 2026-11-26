@@ -206,8 +206,8 @@
             font-weight: 500;
             cursor: pointer;
 
-            &:hover,
-            &:focus {
+            &:not([aria-current='page']):hover,
+            &:not([aria-current='page']):focus {
                 border-color: var(--border-brand);
                 background: var(--bg-selected-hover);
                 color: var(--fg-selected);
