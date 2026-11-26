@@ -73,12 +73,25 @@
     box-shadow: none !important;
 }
 
+.mx-theme-focus-ring-double() {
+    outline: 2px solid var(--outline-focus-inner) !important;
+    outline-offset: -2px !important;
+    box-shadow: 0 0 0 4px var(--outline-focus) !important;
+}
+
+.mx-theme-focus-ring-pointer() {
+    outline: 1px solid var(--fg-brand) !important;
+    outline-offset: -1px !important;
+    box-shadow: none !important;
+}
+
 .mx-theme-focus-ring-inset(@width: 2px) {
     .mx-theme-focus-ring(@width; -@width);
 }
 
 .mx-theme-focus-ring-none() {
     outline: none !important;
+    box-shadow: none !important;
 }
 
 .mx-theme-focus-ring-halo(@width: 2px) {
@@ -91,7 +104,7 @@
     @media (forced-colors: none) {
         body[data-reference-focus='pointer'] &,
         body.using-keyboard[data-reference-focus='pointer'] & {
-            .mx-theme-focus-ring(1px; -1px);
+            .mx-theme-focus-ring-pointer();
         }
     }
 }
@@ -101,7 +114,7 @@
 
     &,
     body.using-keyboard & {
-        .mx-theme-focus-ring();
+        .mx-theme-focus-ring-double();
     }
 }
 
@@ -121,10 +134,6 @@
         color: var(--fg-default);
         background-color: var(--bg-pressed);
     }
-
-    &:focus-visible {
-        .mx-theme-focus();
-    }
 }
 
 /* SIDEBAR CONTROL */
@@ -142,10 +151,6 @@
     &:active {
         color: var(--fg-default);
         background-color: var(--sidebar-bg-pressed);
-    }
-
-    &:focus-visible {
-        .mx-theme-focus();
     }
 }
 
@@ -200,10 +205,6 @@
         border-color: var(--bg-brand-pressed);
     }
 
-    &:focus-visible {
-        .mx-theme-focus();
-    }
-
     &:disabled,
     &[aria-disabled='true'],
     &.disabled,
@@ -247,10 +248,6 @@
         color: var(--fg-link-pressed);
     }
 
-    &:focus-visible {
-        .mx-theme-focus();
-    }
-
     &:disabled,
     &[aria-disabled='true'],
     &.disabled,
@@ -284,10 +281,6 @@
     &:hover,
     &:active {
         accent-color: var(--fg-brand-hover);
-    }
-
-    &:focus-visible {
-        .mx-theme-focus();
     }
 
     &:disabled,

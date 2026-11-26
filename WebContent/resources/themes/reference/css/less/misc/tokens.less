@@ -36,6 +36,9 @@
     --search-list-grid-thumbnail-ratio: 4 / 5;
     --search-list-grid-thumbnail-link-height: 100%;
 
+    /* LAYOUT TAGS */
+    --alto-stroke-fill-alpha: 40%;
+
     /* ---------- THEME TOKENS ---------- */
 
     /* LAYOUT */
@@ -55,6 +58,16 @@
     --search-field-height: 4.4rem;
     --search-hit-accent-width: 3px;
     --search-group-radius: var(--radius-button);
+
+    /* PODCAST PLAYER (READ BY viewerJS.podlovePlayer, FOLLOWS THE COLOR SCHEME) */
+    --podlove-player-brand: var(--bg-brand);
+    --podlove-player-brand-dark: var(--fg-brand);
+    --podlove-player-brand-darkest: var(--bg-brand-strong);
+    --podlove-player-brand-lightest: var(--bg-subtle);
+    --podlove-player-shade-dark: var(--fg-secondary);
+    --podlove-player-shade-base: var(--fg-muted);
+    --podlove-player-contrast: var(--fg-default);
+    --podlove-player-alt: var(--bg-surface);
 }
 
 .mx-theme-semantic-light() {
@@ -94,14 +107,14 @@
     /* STATUS */
     --fg-danger: var(--color-danger);
 
-    /* FOCUS */
-    --outline-focus: var(--fg-brand);
-
     /* SHADOWS */
     --shadow-color: var(--color-neutral-1000);
     --shadow-surface: 0 1px 2px rgb(from var(--shadow-color) r g b / 4%);
     --shadow-elevated:
         0 12px 32px rgb(from var(--shadow-color) r g b / 12%), 0 2px 6px rgb(from var(--shadow-color) r g b / 6%);
+
+    /* LAYOUT TAGS */
+    --alto-tag-fill-alpha: 12%;
 
     /* ---------- THEME TOKENS ---------- */
 
@@ -194,9 +207,6 @@
     /* STATUS */
     --fg-danger: var(--color-danger-text-dark);
 
-    /* FOCUS */
-    --outline-focus: var(--fg-brand);
-
     /* SHADOWS */
     --shadow-color: var(--color-neutral-1000);
     --shadow-surface:
@@ -204,6 +214,9 @@
     --shadow-elevated:
         inset 0 1px 0 rgb(from var(--color-neutral-0) r g b / 8%),
         0 12px 32px rgb(from var(--shadow-color) r g b / 55%), 0 2px 6px rgb(from var(--shadow-color) r g b / 40%);
+
+    /* LAYOUT TAGS */
+    --alto-tag-fill-alpha: 18%;
 
     /* ---------- THEME TOKENS ---------- */
 
