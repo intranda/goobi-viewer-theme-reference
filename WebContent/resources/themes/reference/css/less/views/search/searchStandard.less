@@ -223,8 +223,8 @@ body.using-keyboard @{searchSheet} {
         .search-standard {
             --_row-padding: 1rem;
 
-            /* FIELD ON ITS OWN LINE */
-            &__input-slim:not(.-with-filters) {
+            /* WITH A SCOPE SELECT THE FIELD GETS ITS OWN LINE */
+            &__input-slim:not(.-with-filters):has(.search-standard__filter-select) {
                 flex-wrap: wrap;
             }
             &__input-autocomplete {
