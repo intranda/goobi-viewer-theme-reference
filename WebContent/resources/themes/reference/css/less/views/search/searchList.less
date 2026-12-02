@@ -469,12 +469,16 @@ body:has(.header.-adminActive) @{searchSheet} {
 
         /* SETTINGS */
         &__nav-helper-item {
+            --_chip-pad: 1.2rem;
+            --_chip-border: 1px;
+            --_chip-reach: 0;
+
             display: inline-flex;
             align-items: center;
             gap: 0.8rem;
             height: var(--search-control-height);
-            padding-inline: 1.2rem;
-            border: 1px solid var(--search-group-border);
+            padding-inline: var(--_chip-pad);
+            border: var(--_chip-border) solid var(--search-group-border);
             border-radius: var(--search-group-radius);
             background-color: var(--search-group-bg);
             transition: background-color 0.18s ease;
@@ -494,16 +498,23 @@ body:has(.header.-adminActive) @{searchSheet} {
                 width: auto;
                 min-height: 0;
             }
+
+            /* THE SELECT COVERS THE WHOLE CHIP */
             .custom-control--select select {
+                --_chip-fill: calc(100% + var(--_chip-reach) * 1rem + var(--_chip-pad) + var(--_chip-border));
+
                 width: auto;
-                height: auto;
+                height: var(--search-control-height);
                 min-height: 0;
                 max-width: none;
-                padding: 0 2rem 0 0;
+                margin-inline: calc(var(--_chip-reach) * -1rem) calc(-1 * (var(--_chip-pad) + var(--_chip-border)));
+                padding-inline: calc(var(--_chip-reach) * 1rem) calc(2rem + var(--_chip-pad) + var(--_chip-border));
+                padding-block: 0;
                 border: 0;
                 background-color: transparent;
                 font-size: var(--font-size-body-small);
                 font-weight: 600;
+                vertical-align: top;
             }
             /* THE SELECT IS TRANSPARENT, SO THE DROPDOWN LIST NEEDS ITS OWN COLORS */
             .custom-control--select select option {
@@ -769,7 +780,7 @@ body:has(.header.-adminActive) @{searchSheet} {
 
             .custom-control--select,
             .custom-control--select select {
-                width: 100%;
+                width: var(--_chip-fill, 100%);
                 min-width: 0;
             }
         }
@@ -807,7 +818,7 @@ body:has(.header.-adminActive) @{searchSheet} {
             .custom-control--select,
             .custom-control--select select {
                 width: auto;
-                max-width: 100%;
+                max-width: var(--_chip-fill, 100%);
                 text-align: right;
             }
         }
