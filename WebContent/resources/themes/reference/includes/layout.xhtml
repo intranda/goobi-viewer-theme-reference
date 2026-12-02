@@ -70,6 +70,10 @@
 
                         <!-- OPEN MOBILE NAVIGATION -->
                         <ui:fragment rendered="#{referenceHasSidebar}">
+                            <!-- THE FACET BEAN LIVES IN THE SESSION: ONLY SEARCH PAGES SHOW ITS COUNT -->
+                            <ui:param
+                                name="referenceActiveFilters"
+                                value="#{(navigationHelper.currentPage == 'search' or navigationHelper.currentPage == 'searchlist' or navigationHelper.currentPage == 'searchadvanced') ? fn:length(searchBean.facets.activeFacets) : 0}" />
                             <div
                                 class="content__mobile-sidebar-trigger"
                                 data-target="mobileSidebarTrigger">
@@ -77,11 +81,18 @@
                                     type="button"
                                     class="btn btn--icon content__mobile-sidebar-trigger-button"
                                     data-open="sidebar"
-                                    aria-label="#{msg.aria_label__open_sidebar}">
+                                    aria-label="#{msg.aria_label__open_sidebar}#{referenceActiveFilters gt 0 ? ' (' += referenceActiveFilters += ')' : ''}">
                                     <span class="content__mobile-sidebar-trigger-icon">
                                         <span class="bar"></span>
                                         <span class="bar"></span>
                                     </span>
+                                    <ui:fragment rendered="#{referenceActiveFilters gt 0}">
+                                        <span
+                                            class="content__mobile-sidebar-trigger-count"
+                                            aria-hidden="true">
+                                            #{referenceActiveFilters}
+                                        </span>
+                                    </ui:fragment>
                                 </button>
                             </div>
                         </ui:fragment>

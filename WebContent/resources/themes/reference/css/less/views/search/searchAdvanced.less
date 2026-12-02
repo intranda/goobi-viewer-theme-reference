@@ -355,8 +355,39 @@
 
 /* BREAKPOINT FOR TABLETS */
 @media screen and (max-width: @smallBreakpoint) {
+    .search-advanced {
+        &__entity-tab-link,
+        &__entity-tab-link.-active {
+            height: 4.4rem;
+        }
+
+        select,
+        input.form-control,
+        .btn {
+            min-height: 4.4rem;
+        }
+    }
 }
 
 /* BREAKPOINT FOR SMARTPHONES */
 @media screen and (max-width: @xSmallBreakpoint) {
+    .search-advanced {
+        &__operator-field-pair-wrapper,
+        &__input-group {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        /* OPERATOR, FIELD AND VALUE READ AS ONE BLOCK */
+        &__entry-area {
+            gap: 2.4rem;
+        }
+
+        &__operator-field-pair-wrapper {
+            gap: 0.8rem;
+        }
+
+        &__operator-field-pair-wrapper select {
+            width: 100%;
+        }
+    }
 }

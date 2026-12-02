@@ -139,6 +139,28 @@
         }
     }
 
+    &__mobile-sidebar-trigger-count {
+        position: absolute;
+        inset-inline-end: -0.8rem;
+        top: -0.8rem;
+        box-sizing: border-box;
+        min-width: 2rem;
+        height: 2rem;
+        padding-inline: 0.5rem;
+        border: 1px solid var(--bg-brand);
+        border-radius: 1rem;
+        background: var(--bg-surface);
+        color: var(--fg-default);
+        font-size: 1.1rem;
+        font-weight: 600;
+        line-height: 1.8rem;
+        text-align: center;
+    }
+
+    &__mobile-sidebar-trigger.-opened &__mobile-sidebar-trigger-count {
+        display: none;
+    }
+
     &__mobile-sidebar-trigger-icon {
         top: 10px;
         display: block;
@@ -189,6 +211,11 @@
     .content {
         z-index: unset;
         position: unset;
+
+        &__mobile-sidebar-trigger-button {
+            width: 4.4rem;
+            height: 4.4rem;
+        }
         &__wrapper {
             grid-template-columns: 1fr;
             padding-block: 1.6rem 3.2rem;

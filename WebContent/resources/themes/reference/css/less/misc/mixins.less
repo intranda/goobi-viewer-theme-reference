@@ -44,6 +44,18 @@
     list-style: none;
 }
 
+/* WRAPPING TEXT */
+.mx-text-wrap() {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* TOUCH TARGET */
+.mx-touch-target() {
+    min-width: 4.4rem;
+    min-height: 4.4rem;
+}
+
 /* SVG ICON MASK */
 .mx-icon-mask(@iconName; @iconGroup: outline; @library: resources; @basePath: '../../../../icons') {
     @iconPath: ~'@{basePath}/@{iconGroup}/@{iconName}.svg';

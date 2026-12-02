@@ -86,6 +86,13 @@
 
 /* BREAKPOINT FOR TABLETS */
 @media screen and (max-width: @smallBreakpoint) {
+    .inputfield-paginator {
+        &__navigate a,
+        &__page-number-label,
+        &__page-number-input input {
+            .mx-touch-target();
+        }
+    }
 }
 
 /* BREAKPOINT FOR SMARTPHONES */

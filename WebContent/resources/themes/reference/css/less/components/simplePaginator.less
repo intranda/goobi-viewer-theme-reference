@@ -117,8 +117,44 @@
 
 /* BREAKPOINT FOR TABLETS */
 @media screen and (max-width: @smallBreakpoint) {
+    .numeric-paginator {
+        a,
+        button,
+        span {
+            .mx-touch-target();
+        }
+
+        a > span,
+        button > span,
+        &__dots span {
+            min-width: 0;
+        }
+
+        a > span,
+        button > span {
+            min-height: 0;
+        }
+    }
 }
 
 /* BREAKPOINT FOR SMARTPHONES */
 @media screen and (max-width: @xSmallBreakpoint) {
+    /* ONE LINE: ARROWS, FIRST, CURRENT AND LAST PAGE */
+    .numeric-paginator ul {
+        gap: 0.4rem;
+
+        li:not(:first-child, :nth-child(2), .-active, :nth-last-child(2), :last-child) {
+            display: none;
+        }
+
+        li:nth-child(2):has(+ li:not(.-active, :nth-last-child(2), :last-child))::after,
+        li.-active:has(+ li:not(:nth-child(2), :nth-last-child(2), :last-child))::after {
+            content: '…';
+            align-self: center;
+            min-width: 2rem;
+            margin-inline-start: 0.4rem;
+            color: var(--fg-muted);
+            text-align: center;
+        }
+    }
 }
