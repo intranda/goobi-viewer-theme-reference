@@ -123,11 +123,8 @@
 
 /* POPUP */
 .bookmark-popup {
-    display: flex;
-    flex-direction: column;
     width: 300px;
     max-width: calc(100vw - 2rem);
-    height: auto;
     max-height: 420px;
     border: none;
     border-radius: var(--radius-container);
@@ -152,15 +149,8 @@
     }
 
     /* SECTIONS */
-    &__header,
-    &__radio-buttons,
-    &__body,
-    &__footer {
-        position: static;
-        height: auto;
-    }
-
     &__radio-buttons {
+        min-height: 0;
         background: transparent;
         padding: 0.85rem 1rem;
         border-bottom: 1px solid var(--border-default);
@@ -183,10 +173,6 @@
     }
 
     &__body {
-        flex: 1 1 auto;
-        min-height: 0;
-        max-height: none;
-        overflow-y: auto;
         padding: 0.4rem;
     }
 
