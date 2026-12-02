@@ -27,8 +27,6 @@
     --_toc-slot: 3.2rem;
     --_toc-row: 3.8rem;
     --_toc-mark: 1.6rem;
-    /* DEPTH STEP */
-    --_toc-step: calc(min(var(--toc-level, 0), 4) * 1.2rem);
 
     /* TITLE */
     .widget-toc__title {
@@ -65,6 +63,8 @@
 
     /* ROWS */
     .widget-toc__element {
+        /* DEPTH STEP */
+        --_toc-step: calc(min(var(--toc-level, 0), 4) * 1.2rem);
         position: relative;
         align-items: flex-start;
         min-width: 0;
@@ -175,6 +175,10 @@
 
         .widget-toc__toggle {
             color: var(--fg-brand);
+
+            &:hover {
+                color: var(--fg-brand-hover);
+            }
         }
 
         .widget-toc__element-link > a {
