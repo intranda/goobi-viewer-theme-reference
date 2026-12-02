@@ -4,46 +4,31 @@
    ==============================================================*/
 /* MY SEARCHES */
 .my-searches {
-    background: var(--bg-surface);
-    border: 1px solid var(--container-border);
-    border-radius: var(--radius-container);
-    padding: 1.6rem;
-
-    > .alert {
-        margin-bottom: 0;
-        border: 0;
+    /* TABLE */
+    .data-table__row {
     }
 
-    /* TABLE */
-    &__table {
-        margin-bottom: 0;
-        color: var(--fg-default);
-        tbody {
-            tr {
-                &:hover {
-                    background: var(--bg-hover);
-                }
+    /* NAME */
+    &__name {
+    }
+
+    /* ACTIONS */
+    &__actions {
+    }
+
+    &__action {
+        &:hover,
+        &:focus {
+        }
+
+        &.-danger {
+            &:hover,
+            &:focus {
             }
         }
     }
 
-    /* ACTIONS */
-    &__action,
-    &__delete-button {
-        color: var(--fg-link);
-        &:hover,
-        &:active,
-        &:focus {
-            color: var(--fg-link);
-        }
-    }
-    &__delete-button {
-        color: var(--fg-danger);
-        &:hover,
-        &:active,
-        &:focus {
-            color: var(--fg-danger);
-        }
+    &__action-icon-svg {
     }
 }
 
